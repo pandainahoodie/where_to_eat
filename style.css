@@ -225,3 +225,12 @@ li {
 
   flex-shrink: 0;
 }
+
+.room-code {
+  cursor: pointer;
+  user-select: none;
+}
+
+.room-code:hover {
+  opacity: 0.8;
+}

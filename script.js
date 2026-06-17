@@ -16,6 +16,26 @@ const createRoomBtn = document.getElementById("create-room");
 const roomScreen = document.getElementById("room-screen");
 const roomCodeElement = document.getElementById("room-code");
 
+roomCodeElement.addEventListener("click", async () => {
+  const code = roomCodeElement.textContent.trim();
+
+  if (!code) return;
+
+  try {
+    await navigator.clipboard.writeText(code);
+
+    const originalText = roomCodeElement.textContent;
+
+    roomCodeElement.textContent = "copied";
+
+    setTimeout(() => {
+      roomCodeElement.textContent = originalText;
+    }, 1500);
+  } catch (err) {
+    console.error("Failed to copy:", err);
+  }
+});
+
 const restaurantInput = document.getElementById("restaurant-name");
 const addRestaurantBtn = document.getElementById("add-restaurant");
 const restaurantList = document.getElementById("restaurant-list");
